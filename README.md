@@ -1,10 +1,10 @@
 > **NOTE:** This README.md file should be placed at the **root of your main directory.**
 
-# LIS4376 Artificial Intelligence Applications
+# LIS4376_5377 Artificial Intelligence Applications
 
 ## Dorien Fertil
 
-### LIS4376 Requirements:
+### LIS4376_5377 Requirements:
 
 *Course Work Links:*
 
