@@ -51,9 +51,10 @@
 
 *Screenshot of paycheck Calculator (Jupyter Notebook)*:
 
+*un py files in Jupyter Lab*
 ![Run py files in Jupyter Lab](img/run_py_files_in_jupyter_notebook.png)
 
-*
+*Magic Commands*
 ![Magic Commands](img/magic_commands_1.png)
 
 ![Magic Commands](img/MAG.png)
