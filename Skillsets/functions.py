@@ -1,141 +1,54 @@
-### functions.py
+# functions.py
 
-def get_requirements():
-
-    print ("Python List")
-
+def print_intro():
+    print("Python List")
     print("Program Requirements:")
-
-    print("Developer: Imani Sameem")
-
- 
-
+    print("Developer: Dorien Fertil")
     print("1. Lists (Python data structure): mutable, ordered sequence of elements.")
-
     print("2. Lists are mutable/changeable--that is, can insert, update, delete.")
-
     print("3. Create two lists - using square brackets [list items]: list = [include below list elements here...].")
-
     print("4. Backward-engineer the following program.")
-
     print(" ")
 
- 
+def tuple_operations():
+    # Create a tuple
+    my_tuple = (1, 'test', 3.14 , True)
+    print("Print my_tuple")
+    print(my_tuple)
 
- 
+    # Print the tuple by unpacking
+    elem1, elem2, elem3, elem4 = my_tuple
+    print("Print my_tuple unpacking:")
+    print(f"elem1 = {elem1}")
+    print(f"elem2 = {elem2}")
+    print(f"elem3 = {elem3}")
+    print(f"elem4 = {elem4}")
 
-def get_list():
+    # Display the number of tuple elements
+    print("\nNumber of elements in tuple:")
+    print(len(my_tuple))
 
-    list1 = [1, 'test', 3.14, True]
+    # Print the third element (index 2)
+    print("\nPrint Third element in tuple:")
+    print(my_tuple[2])
 
-    return list1
+    # Print a slice (second and third elements)
+    print('\nPrint "slice" (second and third elements):')
+    print(my_tuple[1:3])
 
- 
+    # Reassign the tuple using parentheses
+    my_tuple = (100, 200, 300)
+    print("\nReassign my_tuple using parentheses:")
+    print(my_tuple)
 
-def parse_list(list1):
+    # Reassign the tuple using packing
+    x = 1
+    y = 2
+    z = 3
+    my_tuple = x, y, z
+    print("\nTuple after reassignment using packing:")
+    print(my_tuple)
 
-        print(list1)
-
- 
-
-def append_list(list1):
-
-    list1.append('@') #append @ to end of list1#
-
-    print( list1)
-
- 
-
-def add_list(list1):
-
-    list1 = [6] + list1 # Insert 6 to front of list1#
-
-    print(list1)
-
- 
-
- 
-
-def count_list(list1):
-
-    print (len(list1))
-
- 
-
-def list_reverse(list1):
-
-    list1.reverse()  #print list1 in reverse#
-
-    print(list1)
-
- 
-
-def pop_last(list1):
-
-    list1.pop()
-
-    print(list1)
-
- 
-
-def del_second(list1):
-
-   
-
-    del list1[1]
-
-    print(list1)
-
- 
-
-def remove_val(list1):
-
-   
-
-    list1.remove(3.14)
-
-    print(list1)
-
- 
-
-def clear(list1):
-
-    list1.clear()
-
-    print(list1)
-
- 
-
-def get_list2():
-
-    list2 = ['test', 'a', 'new', 'list']
-
-    return list2
-
- 
-
-def print2(list2):
-
-    print(list2)
-
- 
-
-def sort2(list2):
-
-   
-
-    list2.sort()
-
-    print(list2)
-
- 
-
-def revsort2(list2):
-
-  
-
-    list2.sort(reverse=True)
-
-    print(list2)
-
- 
+    # Delete the tuple
+    del my_tuple
+    print("\nTuple deleted.")

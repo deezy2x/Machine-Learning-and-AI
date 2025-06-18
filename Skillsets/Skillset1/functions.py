@@ -2,27 +2,6 @@
 
 def get_requirements():
 
-    print ("Python List")
-
-    print("Program Requirements:")
-
-    print("Developer: Imani Sameem")
-
- 
-
-    print("1. Lists (Python data structure): mutable, ordered sequence of elements.")
-
-    print("2. Lists are mutable/changeable--that is, can insert, update, delete.")
-
-    print("3. Create two lists - using square brackets [list items]: list = [include below list elements here...].")
-
-    print("4. Backward-engineer the following program.")
-
-    print(" ")
-
- 
-
- 
 
 def get_list():
 
