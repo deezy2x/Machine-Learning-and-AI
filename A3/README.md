@@ -35,15 +35,16 @@
 #### Assignment Screenshots
 
 Completed Aplication
-![COmpleted Application](A3gif.gif)
+![Completed Application](A3gif.gif)
+
 
 
 *Skillset 4*
-![Magic Commands](img/magic_commands_1.png)
+![](Skillset4.png)
 
 *Skillset 5*
-![Magic Commands](img/magic_commands_1.png)
+![](SkillSet5.gif)
 
 *Skillset 6*
-![Magic Commands](img/magic_commands_1.png)
+![](SkillSet6.gif)
 
