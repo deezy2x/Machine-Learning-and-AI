@@ -40,11 +40,13 @@ Completed Aplication
 
 
 
-*Skillset 7*
+*Skillset 7*  
 ![Skillset 7](Skillset7.png)
 
-*Skillset 8*
+
+*Skillset 8*  
 ![Skillset 8](Skillset8.png)
 
-*Skillset 9*
+
+*Skillset 9*  
 ![Skillset 9 ](Skillset9.png)
