@@ -33,6 +33,10 @@
 6. [A5 README.md](A5/README.md "My A2 README.md file")
     - TBD
 7. [P1 README.md](P1/README.md "My A2 README.md file")
-    - TBD
+    - Provide Video of completed app
+    - Provide Video of completed Skillsets
+    - Data Visualization
+    - Sentiment Analysis
+    - Predictive Analysis
 8. [P2 README.md](P2/README.md "My A2 README.md file")
     - TBD
