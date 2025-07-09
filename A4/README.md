@@ -39,14 +39,14 @@ Completed Aplication
 
 
 
-*Skillset 4*  
+*Skillset 10*  
   
 ![](Skillset10.gif)
   
-*Skillset 5*  
+*Skillset 11*  
 
 ![](Skillset11.gif)
   
-*Skillset 6*  
+*Skillset 12*  
   
 ![](Skillset12.gif)

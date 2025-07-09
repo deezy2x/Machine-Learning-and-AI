@@ -29,7 +29,12 @@
     - Data Visualization
     - Data Sorting
 5. [A4 README.md](A4/README.md "My A2 README.md file")
-    - TBD
+    - Linear Regression Analysis
+    - Plot Regression Lines
+    - Graph Correlations
+    - Use Seaborn
+    - Identify Correlations
+
 6. [A5 README.md](A5/README.md "My A2 README.md file")
     - TBD
 7. [P1 README.md](P1/README.md "My A2 README.md file")
