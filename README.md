@@ -36,7 +36,10 @@
     - Identify Correlations
 
 6. [A5 README.md](A5/README.md "My A2 README.md file")
-    - TBD
+    - Contrast similarities/difference amoung AI vs. Machine-Learning vs Deep-Learning
+    - Use Seaborn (data visualization built on top of matploitlib)
+    - Make predictions - using simple linear regression model
+    - Linear Regression
 7. [P1 README.md](P1/README.md "My A2 README.md file")
     - Provide Video of completed app
     - Provide Video of completed Skillsets

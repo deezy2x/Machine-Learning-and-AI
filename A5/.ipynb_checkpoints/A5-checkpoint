@@ -1,0 +1,346 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "c74cea22-f9f0-47b2-8bc4-f89cb6dabee0",
+   "metadata": {},
+   "source": [
+    "# Assignment 5 - Predictive Analysis (Multiple Linear Regression)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8efa4472-d1e6-4328-9f4d-1ad1a57922d4",
+   "metadata": {},
+   "source": [
+    "**Developer:** Dorien Fertil  \n",
+    "**Course:** Artificial Intelligence Applications  \n",
+    "**Program Requirements:**  \n",
+    "1. Contrast similarities/difference amoung AI vs. Machine-Learning vs Deep-Learning\n",
+    "2. Identify Correlations\n",
+    "3. USe Seaborn (data visualization built on top of matploitlib)\n",
+    "4. Graph correlations\n",
+    "5. Use multiple linear regressions\n",
+    "6. Create linear model\n",
+    "7. Plot regresssion line\n",
+    "8. Make predictions - using simple linear regression model\n",
+    "9. PLot residuals"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0b902f71-1078-4983-8275-347fcfb4673e",
+   "metadata": {},
+   "source": [
+    "## Regression Analysis"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "eae34379-30bf-49e0-9435-090b8acfd547",
+   "metadata": {},
+   "source": [
+    "**Fundamentals:**  \n",
+    "Dependent Variable (DVs) (output on y-axis): always variables being studied -- that is, whose variations(s) is/are being modified somehow!  \n",
+    "Independent Variable (IVs) (input on x-axis): always variables being manipulated, to study and compare effects on DV(s)\n",
+    "**Note:** The designations indpendent and dependent variables are used to not imply \"cause and effect\" (as do \"predictor\" or \"explanatory\" terms).\n",
+    "**Note:** Based on the number of input and output variables, linear regression has three types:\n",
+    "1. Simple linear regression\n",
+    "2. multiple Linear Regression\n",
+    "3. Multivariate regression\n",
+    "\n",
+    "**Simple Linear regression:** Only one independent variable affecting one dependent variable  \n",
+    "\n",
+    "**Multiple Linear regression:** two or more indpendent variables affecting one dependent variable  \n",
+    "\n",
+    "**Multivariate linear regression:** Two or more indpendent variables affecting two or more dependent variable.  \n",
+    "\n",
+    "\n",
+    "## Correlation Does Not Imply Causation!\n",
+    "**Famous Example:** Ice cream consumptions (purcahses) causes shark attacks??!!\n",
+    "What ?!?!\n",
+    "Another reason Not to eat ice cream ?!! ;)\n",
+    "\n",
+    "**Truth:** Ice cream sales and monthly shark attacks around the United States each year are highly correlated\n",
+    "**Therefore,** if you buy ice cream you are more likely to be eaten by a shark\n",
+    "**Reality:** More people consume ice cream and go into water where sharks are located -- when it warmer outside.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c75bfe8a-d279-4184-9d12-a9693455fea2",
+   "metadata": {},
+   "source": [
+    "Figure 1: https://www.statology.org/correlation-does-not-imply-causation-examples/"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "83873940-9e70-4dd3-b56a-a795a44f118d",
+   "metadata": {},
+   "source": [
+    "## Supervised vs. Unsupervised Learning  \n",
+    "- Supervised learning: Prior Knowledge of what output values fo samples should be\n",
+    "- Unsupervised Learning: Does not have labeled outputs. Goal is to infer natural structure present within a set od data points\n",
+    "\n",
+    "Refrences:  \n",
+    "https://www.ibm.com/think/topics/supervised-vs-unsupervised-learning  \n",
+    "https://www.seldon.io/supervised-vs-unsupervised-learning-explained-2/\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2d29a8d9-92b0-4ff9-8a84-8cca48b023f2",
+   "metadata": {},
+   "source": [
+    "## Import Libraries"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "1ec15a05-e474-4353-9413-80f812cdf965",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3.9.21 (main, Dec 11 2024, 16:35:24) [MSC v.1929 64 bit (AMD64)]\n",
+      "testenv\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. necessary libraries:\n",
+    "# pandas and numpy libraries to preform mathematical functions\n",
+    "# matploitlib and seaborn libraries to isualize data\n",
+    "# LinearRegression: models relationships between DVs, and given set of IVs\n",
+    "# train_test_split: splits dataset more visualization patterns, with less syntax than matploitlib\n",
+    "\n",
+    "import sys\n",
+    "import os\n",
+    "import pandas as pd\n",
+    "print(sys.version)\n",
+    "print(os.environ['CONDA_DEFAULT_ENV'])\n",
+    "\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "from sklearn.linear_model import LinearRegression\n",
+    "from  sklearn.model_selection import train_test_split"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8d602726-47b2-4393-ba0e-00b6114601f9",
+   "metadata": {},
+   "source": [
+    "# Get Data"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "38f95358-f2dd-4bfb-95bc-4e0ac988b310",
+   "metadata": {},
+   "source": [
+    "**Fish Properties:**\n",
+    "- Species: Species Name\n",
+    "- Weight: Weight in grams\n",
+    "- Length1: Vertical length in centimeters\n",
+    "- Length2: Diagnol length in centimeters\n",
+    "- Length3: Cross length in centimemters\n",
+    "- Height: Height in centimeters\n",
+    "- Width: Width in centimeters"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "da50ede0-c907-4c36-ad04-85927b960195",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# assign cleaned .csc file to \"fish\" variable\n",
+    "# Read given CSV file, and view some sample records\n",
+    "fish pd.read_csv('fish.csv')\n",
+    "\n",
+    "# display first and last 5 records\n",
+    "fish\n",
+    "\n",
+    "# fish.head() # display first 5 \n",
+    "# fish.tail() # display last 5"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "96dbb395-5e34-4bd6-ba66-599d26c59cc4",
+   "metadata": {},
+   "source": [
+    "# Clean Data"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e9f9bfc5-ff7a-4cf2-ac05-3d096e1d51d0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 3. Rename cols to differentiate \"Length\" properties, then display 1st 5 records\n",
+    "fish.rename(columns={'Length':'VerticalLength',\n",
+    "                    'Length2':'DiagnolLength',\n",
+    "                    'Length3': 'CrossLength'}, inplace= True)\n",
+    "fish.head() # display first 5 records"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "04114e39-c263-439d-a6a3-7ce47fcb58c2",
+   "metadata": {},
+   "source": [
+    "# Analyze dataset"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d1d73046-933e-4028-b30e-9dda890492a2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 4. print number of rows and columns\n",
+    "fish.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f7a972fc-daf2-4637-b81e-d4e1218964cd",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 5. print datafram info (Note: also, indicates null values, which, if present, would need to be remidied \n",
+    "fish.info"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ba2b2559-718a-47dd-b488-437d7fa51856",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 6. Print dataframe statisitcis summary \n",
+    "fish_describe = fish.describe()\n",
+    "\n",
+    "# format entire dataframe to two decimal places\n",
+    "pd.options.display.float_format = \"{:,.2f}\"\n",
+    "\n",
+    "print(fish_describe)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "149eaa3f-66fe-4f3b-962e-01bb59bb5a5d",
+   "metadata": {},
+   "source": [
+    "# Identify correlations"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a5d9faa6-796c-44db-8860-71ef1e8c75b8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 7. Display pairwise correlations of *all* colums in dataframe\n",
+    "\n",
+    "fish.corr(numeric_only = True).head()\n",
+    "# Note: \"Perfect\"  Correlations (1.0) with same attribute (e.g \"weight and \"weight\")\n",
+    "# Note: High correlation amoung *all* lengths, as well as \"width\" and *height* attributes"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a10cf150-9395-4f55-a013-1881a45bba02",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 8. visualize data for correlation using pairplot(). y=DV(s), x=IV(s)\n",
+    "# pairplot(): Plot pairwise relationshipls in dataset. \n",
+    "# https://seaborn.pydata.org/generated/seaborn.pairplot.html\n",
+    "# Note: scatter plot good when comparing two numeric variables, like here!\n",
+    "sns.pairplot(fish, x_vars={'Height', 'Width', 'VerticalLength'], y_vars='Weight', height=4, aspect=1, kind='Scatter')\n",
+    "plt.show()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b228733d-0639-4f55-93c9-0f3de8319a0a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 9. Custom visualizations\n",
+    "# color pallettes\n",
+    "\n",
+    "sns.color_palette()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "256ea8b9-53f9-4302-887b-97017aef8cf5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 10. Display color patette refrenced by name\n",
+    "sns.color_palette()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "44c53168-d9e2-476e-9d5e-aed357d6cf01",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# 11. display color values as hex codes:\n",
+    "print(sns.color_palette(\"pastel\").as_hex())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fd8f6f97-2671-436f-9215-907334baaa71",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "sns.pairplot(fish, hue=\"Species\", diag_kind=\"hist\", markers=[\"o\", 's\", \"D\", \"*\", \"<\", \"p\", \"v\"], palette = \"husl\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.9.21"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
