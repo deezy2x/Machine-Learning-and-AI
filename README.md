@@ -47,4 +47,7 @@
     - Sentiment Analysis
     - Predictive Analysis
 8. [P2 README.md](P2/README.md "My A2 README.md file")
-    - TBD
+    - Describe Deep Learning
+    - Describe Neural Networks
+    - Build and Train convolutional nueral network(CNN)
+    - Analyze Images
