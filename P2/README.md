@@ -7,7 +7,7 @@
 
 ## Dorien Fertil
 
-### Project 1:
+### Project 2:
 
 *Five Parts:*
 
@@ -35,7 +35,7 @@
 #### Assignment Videos
 
 Completed Aplication
-![Completed Application](P2Vid.gif)
+![Completed Application](P2New.gif)
 
 
 
